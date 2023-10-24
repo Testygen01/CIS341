@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\CIS341-Lab5.props" />
+</Project>

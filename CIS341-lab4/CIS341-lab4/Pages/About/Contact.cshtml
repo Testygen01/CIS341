@@ -1,0 +1,25 @@
+﻿@page "/Contact"
+@model ContactModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+<h2>@ViewData["Title"]</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Contact!.Name">Name:</label>
+        <input asp-for="Contact!.Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Contact!.EmailAddress">Email Address:</label>
+        <input asp-for="Contact!.EmailAddress" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Contact!.Message">Message:</label>
+        <input asp-for="Contact!.Message" class="form-control" />
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+

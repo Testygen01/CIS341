@@ -1,0 +1,9 @@
+﻿@page "/Contact/Thanks"
+@model CIS341_lab4.Pages.About.ThanksModel
+@{
+    ViewData["Title"] = "Thanks!";
+    var currentDate = DateTime.Now.ToString("F");
+}
+<h2>@ViewData["Title"]</h2>
+<p>Your message was received on @currentDate.</p>
+<a href="@Model.FormUrl">Back to Contact Form</a>

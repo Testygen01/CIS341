@@ -1,0 +1,15 @@
+﻿@page "{statusCode:int}"
+@model CIS341_lab4.Pages.StatusCodeModel
+@{
+    ViewData["Title"] = "Error";
+}
+<h2>@ViewData["Title"]</h2>
+@if (Model.OriginalStatusCode == 404)
+{
+    <p>Sorry, the requested page could not be found.</p>
+}
+else
+{
+    <p>There is an Error with status cod: @Model.OriginalStatusCode</p>
+}
+<p>Requested URL: @Model.OriginalPathAndQuery</p>

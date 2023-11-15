@@ -15,10 +15,16 @@ namespace CIS341_Lab6.Models
         [EnumDataType(typeof(ReactionType))]
         public ReactionType Type { get; set;}
 
-        public int? PostId { get; set; } //FK
-        public Post? Post { get; set; } //Navigation property
+        //FK for Account
+        public int? AccountId { get; set; } 
+        public Account? Account { get; set; }
+       
+        //FK for Post
+        public int? PostId { get; set; }
+        public Post? Post { get; set; }
 
+        //FK for Comment
         public int? CommentId { get; set; } //FK
-        public Comment? Comment { get; set; } //Navigation property
+        public Comment? Comment { get; set; } //One Reaction to One Comment
     }
 }

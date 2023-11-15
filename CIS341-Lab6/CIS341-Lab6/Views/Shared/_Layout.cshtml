@@ -23,7 +23,7 @@
                         <a class="nav-link text-dark" asp-page="/Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="BlogPost" asp-action="Details">Read</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Posts" asp-action="Details">Read</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">Admin</a>
@@ -35,7 +35,7 @@
                         @if (isAdminIndex)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="BlogPost" asp-action="Create">New Post</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Posts" asp-action="Create">New Post</a>
                             </li>
                         }
 

@@ -1,0 +1,17 @@
+﻿@model ICollection<CIS341_Lab6.Models.Comment>
+@{
+    @if (Model.Any())
+    {
+        foreach (var comment in Model)
+        {
+            <div class="comment">
+                <p><strong>@comment.Author.Name:</strong> @comment.Content</p>
+                <p>Reactions: @comment.Reactions.Count</p>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No comments yet.</p>
+    }
+}

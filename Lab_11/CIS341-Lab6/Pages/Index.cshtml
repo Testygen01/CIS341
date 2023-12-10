@@ -1,0 +1,74 @@
+﻿@page "/"
+@model CIS341_Lab6.Pages.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Home";
+}
+
+
+    <!-- Hero Section with Transparent Image and Signup Button -->
+    <div class="hero-section">
+        <div class="text-center hero-content">
+            <h2>Welcome to My Blog</h2>
+            <p>A welcoming description that shows the vibe of the page.</p>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary">Sign Up</a>
+    </div>
+</div>
+    
+    
+
+<div class="container">
+    <h2 class="mb-3">Blog Posts</h2>
+    <div class="row">
+        @foreach (var post in Model.ViewModel.BlogPosts)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <!-- Using a locally stored image -->
+                    <img src="~/images/Black&White.jpg" class="card-img-top" alt="Post thumbnail">
+                    <div class="card-body">
+                        <h5 class="card-title">@post.Title</h5>
+                        <p class="card-text">@post.Content.Substring(0, 20)...</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <small class="text-muted">@post.Comments.Count() Comments | @post.Reactions.Count() Reactions</small>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a asp-controller="BlogPost" asp-action="Details" asp-route-postId="@post.PostId" class="btn btn-outline-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+@*
+<h2>Blog Posts</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Read</th>
+        </tr>
+    </thead>
+<tbody>
+@if (Model.ViewModel.BlogPosts != null && Model.ViewModel.BlogPosts.Count > 0)
+{
+    foreach(var post in Model.ViewModel.BlogPosts)
+    {
+        <tr>
+            <td>@post.Title</td>
+            <td>@post.Date.ToString("d")</td>
+            <td><a asp-controller="BlogPost" asp-action="Details" asp-route-postId="@post.PostId">Read More</a></td>
+        </tr>
+    }
+}
+else
+{
+    <tr>
+        <td colspan="4">No blog posts found.</td>
+    </tr>
+}
+   </tbody>
+</table>
+*@

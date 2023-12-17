@@ -1,0 +1,28 @@
+﻿@model ICollection<CIS341_Lab6.Models.Comment>
+
+@foreach (var reply in Model)
+{
+    <div class="reply">
+        <div class="comment-reply">
+        <p><strong>@(reply.Author?.Name ?? "Unknown"):</strong> @reply.Content</p>
+        <!--Link to sgow reply form-->
+        <a href="javascript:void(0)" onclick="showReplyForm('@reply.CommentId')">Reply</a>
+          
+        <!-- Hidden Reply Form -->
+         <div id="reply-form-@reply.CommentId" style="display:none;">
+            <form asp-controller="Comments" asp-action="Create" method="post">
+                <input type="hidden" name="PostId" value="@reply.PostId" />
+                <input type="hidden" name="ParentCommentId" value="@reply.CommentId" />
+                <textarea name="Content" placeholder="Write a reply..."></textarea>
+                <input type="submit" value="Reply" />
+            </form>
+         </div>
+        </div>
+        @if(reply.Replies != null)
+        {
+            @await Html.PartialAsync("_CommentReplies", reply.Replies)
+        }
+       
+    </div>
+        
+}

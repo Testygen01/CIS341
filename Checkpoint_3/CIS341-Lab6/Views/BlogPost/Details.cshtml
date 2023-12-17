@@ -1,0 +1,54 @@
+﻿@model CIS341_Lab6.Models.Post
+
+@{
+    ViewData["Title"] = Model.Title; 
+}
+
+<header class="bg-primary text-white text-center py-3 mb-4">
+    <div class="container">
+        <h1 class="font-weight-light text-white">@Model.Title</h1>
+    </div>
+</header>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="container">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">@Model.Title</h4>
+            <p class="card-text">@Model.Content</p>
+        </div>
+        <div class="card-footer text-muted">
+            Posted by: @Model.Account.Name on @Model.Date.ToString("MMMM dd, yyyy")
+            <br />
+            Likes: @Model.Reactions.Count(r => r.Type == CIS341_Lab6.Models.ReactionType.Like)
+            Dislike: @Model.Reactions.Count(r => r.Type == CIS341_Lab6.Models.ReactionType.Dislike)
+        </div>
+    </div>
+
+  
+    <div class="my-3">
+        <a asp-controller="BlogPost" asp-action="Edit" asp-route-id="@Model.PostId" class="btn btn-primary">Edit</a>
+        <a asp-page="/Index" class="btn btn-secondary">Back to List</a>
+        <a asp-controller="BlogPost" asp-action="DeleteConfirmation" asp-route-id="@Model.PostId" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+
+@* Comment Section*@
+<div>
+    <h3>Comments</h3>
+    @await Component.InvokeAsync("Comments", new { postId = Model.PostId})
+
+</div>

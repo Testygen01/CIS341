@@ -1,0 +1,62 @@
+﻿@model ICollection<Comment>
+
+@* Form to add a new top-level comment *@
+<form asp-controller="Comments" asp-action="Create" method="post">
+    <input type="hidden" name="PostId" value="@ViewBag.PostId" />
+    <textarea name="Content" placeholder="Write a comment..."></textarea>
+    <input type="submit" value="Add Comment" />
+</form>
+
+@if (Model.Any())
+{
+    @foreach (var comment in Model)
+    {
+        <div class="comment">
+            <p><strong>@comment.Author.Name:</strong> @comment.Content</p>
+
+            @if (User.Identity.IsAuthenticated && User.Identity.Name == comment.Author.Email)
+            {
+                <!-- Link to trigger the Parentcomment delete view -->
+                <a asp-action="Delete" asp-controller="Comments" asp-route-id="@comment.CommentId" class="text-danger">Delete</a>
+
+                <!-- Link to trigger the Parentcomment edit view -->
+                <a asp-action="Edit" asp-controller="Comments" asp-route-id="@comment.CommentId" class="text-primary">Edit</a>
+            }
+            
+
+            <!-- Link to show reply form -->
+            <a href="javascript:void(0)" onclick="showReplyForm('@comment.CommentId')">Reply</a>
+
+            <!-- Hidden Reply Form -->
+            <div id="reply-form-@comment.CommentId" style="display:none;">
+                <form asp-controller="Comments" asp-action="Create" method="post">
+                    <input type="hidden" name="PostId" value="@comment.PostId" />
+                    <input type="hidden" name="ParentCommentId" value="@comment.CommentId" />
+                    <textarea name="Content" placeholder="Write a reply..."></textarea>
+                    <input type="submit" value="Reply" />
+                </form>
+            </div>
+
+            @await Html.PartialAsync("_CommentReplies", comment.Replies)
+        </div>
+    }
+}
+else
+{
+    <p>No comments yet. Be the first to comment.</p>
+}
+
+@* Show/Hide reply form when the reply link is clicked *@
+<script>
+    function showReplyForm(commentId) {
+        var formId = "reply-form-" + commentId;
+        var form = document.getElementById(formId);
+        if (form) {
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+    }
+</script>
+
+
+
+

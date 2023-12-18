@@ -1,11 +1,13 @@
 ﻿using CIS341_Lab6.Data;
 using CIS341_Lab6.Models;
 using CIS341_Lab6.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace CIS341_Lab6.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly BlogDbContext _context;
@@ -43,44 +45,56 @@ namespace CIS341_Lab6.Controllers
             return View(account);
         }
 
-        // GET: Admin/Create
-        [HttpGet("Admin/Create")]
-        public IActionResult Create()
+        /// <summary>
+        /// List comments for moderation
+        /// </summary>
+        /// <returns></returns>
+        // GET: Admin/ModerateComments
+        [HttpGet("Admin/Moderate")]
+        public async Task<IActionResult> ModerateComments()
         {
-            return View();
+            var comments = await _context.Comments
+                .Include(c => c.Post).ToListAsync();
+            return View(comments);
         }
 
-        [HttpPost("Admin/Create")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("AccountId,Name,Email")] AccountDTO account)
+        /// <summary>
+        /// For Admin to delete inappropriate comments
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        [HttpGet("Admin/DeleteComment")]
+        public async Task<IActionResult> DeleteComment(int? id)
         {
-            if (ModelState.IsValid)
+            if(id == null)
             {
-                _context.Add(new Account()
-                {
-                    Name = account.Name,
-                    Email = account.Email
-                });
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
-            return View(account);
+
+            var comment = await _context.Comments
+                .FirstOrDefaultAsync(m => m.CommentId == id);
+            if (comment == null)
+            {
+                return NotFound();
+            }
+
+            return View(comment);
         }
 
+        /// <summary>
+        /// Logic for Admin to delete comments
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         // GET: Admin/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        [HttpPost]
+        public async Task<IActionResult> DeleteCommentConfirmed(int id)
         {
-            if (id == null || _context.Accounts == null)
-            {
-                return NotFound();
-            }
-
-            var account = await _context.Accounts.FindAsync(id);
-            if (account == null)
-            {
-                return NotFound();
-            }
-            return View(account);
+            var comment = await _context.Comments.FindAsync(id);
+            _context.Comments.Remove(comment);
+           await _context.SaveChangesAsync();
+           return RedirectToAction(nameof(ModerateComments));
+       
         }
 
         [HttpPost]

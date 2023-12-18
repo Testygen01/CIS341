@@ -66,6 +66,7 @@ namespace CIS341_Lab6.Controllers
         /// </summary>
         /// <returns></returns>
         // GET: BlogPostController/Create
+        [Authorize(Roles = "Admin")]
         [HttpGet("Blog/Create")]
         public IActionResult Create()
         {

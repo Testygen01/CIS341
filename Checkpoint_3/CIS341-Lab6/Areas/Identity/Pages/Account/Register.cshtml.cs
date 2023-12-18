@@ -135,6 +135,9 @@ namespace CIS341_Lab6.Areas.Identity.Pages.Account
                 {
                     _logger.LogInformation("User created a new account with password.");
 
+                    //Assign the new user to the 'Member' role
+                    await _userManager.AddToRoleAsync(user, "Member");
+
                     // AuthUser is created successfully, let's create our Account.
 
                     Models.Account acc = new()

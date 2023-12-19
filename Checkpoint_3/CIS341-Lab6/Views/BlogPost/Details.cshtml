@@ -33,6 +33,16 @@
         <div class="card-footer text-muted">
             Posted by: @Model.Account.Name on @Model.Date.ToString("MMMM dd, yyyy")
             <br />
+
+            <!--Like and Dislike-->
+            <div id="reactions">
+                <form asp-controller="Reactions" asp-action="AddReaction" asp-route-Id="@Model.PostId" asp-route-entityType="Post" asp-route-reactionType="Like" method="post">
+                    <button type="submit">Like</button>
+                </form>
+                <form asp-controller="Reactions" asp-action="AddReaction" asp-route-Id="@Model.PostId" asp-route-entityType="Post" asp-route-reactionType="Dislike" method="post">
+                    <button type="submit">Dislike</button>
+                </form>
+            </div>
             Likes: @Model.Reactions.Count(r => r.Type == CIS341_Lab6.Models.ReactionType.Like)
             Dislike: @Model.Reactions.Count(r => r.Type == CIS341_Lab6.Models.ReactionType.Dislike)
         </div>
@@ -44,7 +54,7 @@
         <a asp-page="/Index" class="btn btn-secondary">Back to List</a>
         <a asp-controller="BlogPost" asp-action="DeleteConfirmation" asp-route-id="@Model.PostId" class="btn btn-danger">Delete</a>
     </div>
-</div>
+
 
 @* Comment Section*@
 <div>
@@ -52,3 +62,4 @@
     @await Component.InvokeAsync("Comments", new { postId = Model.PostId})
 
 </div>
+

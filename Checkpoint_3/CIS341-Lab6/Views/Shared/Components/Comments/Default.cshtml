@@ -22,7 +22,19 @@
                 <!-- Link to trigger the Parentcomment edit view -->
                 <a asp-action="Edit" asp-controller="Comments" asp-route-id="@comment.CommentId" class="text-primary">Edit</a>
             }
-            
+
+            <!--Like and Dislike-->
+            <div id="reactions">
+                <form asp-controller="Reactions" asp-action="AddReaction" asp-route-Id="@comment.CommentId" asp-route-entityType="Comment" asp-route-reactionType="Like" method="post">
+                    <button type="submit">Like</button>
+                </form>
+                <form asp-controller="Reactions" asp-action="AddReaction" asp-route-Id="@comment.CommentId" asp-route-entityType="Comment" asp-route-reactionType="Dislike" method="post">
+                    <button type="submit">Dislike</button>
+                </form>
+            </div>
+            Likes: @comment.Reactions.Count(r => r.Type == CIS341_Lab6.Models.ReactionType.Like)
+            Dislike: @comment.Reactions.Count(r => r.Type == CIS341_Lab6.Models.ReactionType.Dislike)
+        
 
             <!-- Link to show reply form -->
             <a href="javascript:void(0)" onclick="showReplyForm('@comment.CommentId')">Reply</a>

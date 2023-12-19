@@ -1,18 +1,33 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-    ViewData["Title"] = "Admin Portal";
-}
-<h2>@ViewData["Title"]</h2>
-<br />
-<h4>My Posts</h4>
-<p>Section for posts management by the admin.
-    <a asp-controller="BlogPost" asp-action="Edit" class="btn btn-primary">Edit Post</a>
-    <a asp-controller="BlogPost" asp-action="_Delete" class="btn btn-danger">Delete Post</a></p>
-<br />
-<h4>Comments Management</h4>
-<p>Section for admin to manage comments</p>
-<br />
+﻿@model CIS341_Lab6.ViewModels.AdminIndexDto
+
+<h2>Admin Dashboard (Not Implemented due to time)</h2>
+
+<h4>Manage Members</h4>
+<table class="table">
+    <!--Table header-->
+    @foreach(var member in Model.Members)
+    {
+        <tr>
+            <td>
+                <a asp-controller="Admin" asp-action="RestrictMembers" asp-route-id="@member.Id">Restrict</a>
+            </td>
+        </tr>
+    }
+</table>
+
+
+<h4>Manage Comments</h4>
+<table class="table">
+    <!--Table header-->
+    @foreach(var comment in Model.Comments)
+    {
+    <tr>
+        <td>
+            <a asp-controller="Admin" asp-action="DeleteComment" asp-route-id="@comment.CommentId">Delete</a>
+        </td>
+    </tr>
+    }
+</table>
+
 <h4>User Management</h4>
 <p>Section for admin to manage users (Ban users)</p>

@@ -40,7 +40,7 @@ namespace CIS341_Lab6.Migrations
 
                     b.HasKey("AccountId");
 
-                    b.ToTable("Accounts", (string)null);
+                    b.ToTable("Accounts");
                 });
 
             modelBuilder.Entity("CIS341_Lab6.Models.Comment", b =>
@@ -73,7 +73,7 @@ namespace CIS341_Lab6.Migrations
 
                     b.HasIndex("PostId");
 
-                    b.ToTable("Comments", (string)null);
+                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("CIS341_Lab6.Models.CommentReaction", b =>
@@ -99,7 +99,7 @@ namespace CIS341_Lab6.Migrations
 
                     b.HasIndex("CommentId");
 
-                    b.ToTable("CommentsReaction", (string)null);
+                    b.ToTable("CommentsReaction");
                 });
 
             modelBuilder.Entity("CIS341_Lab6.Models.Post", b =>
@@ -130,7 +130,7 @@ namespace CIS341_Lab6.Migrations
 
                     b.HasIndex("AccountId");
 
-                    b.ToTable("Posts", (string)null);
+                    b.ToTable("Posts");
                 });
 
             modelBuilder.Entity("CIS341_Lab6.Models.PostReaction", b =>
@@ -156,7 +156,7 @@ namespace CIS341_Lab6.Migrations
 
                     b.HasIndex("PostId");
 
-                    b.ToTable("PostReaction", (string)null);
+                    b.ToTable("PostReaction");
                 });
 
             modelBuilder.Entity("CIS341_Lab6.Models.Comment", b =>
@@ -175,7 +175,7 @@ namespace CIS341_Lab6.Migrations
                     b.HasOne("CIS341_Lab6.Models.Post", "Post")
                         .WithMany("Comments")
                         .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Author");

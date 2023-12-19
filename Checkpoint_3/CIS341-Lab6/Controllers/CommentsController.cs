@@ -12,6 +12,9 @@ using System.Security.Claims;
 
 namespace CIS341_Lab6.Controllers
 {
+    /// <summary>
+    /// Controller for managing blog comments.
+    /// </summary>
     public class CommentsController : Controller
     {
         private readonly BlogDbContext _context;
@@ -26,12 +29,10 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// 
+        /// Creates a new comment for a blog post.
         /// </summary>
-        /// <param name="blogPostId"></param>
-        /// <param name="commentDTO"></param>
-        /// <returns></returns>
-        // POST: CommentsController/Create
+        /// <param name="commentDTO">The data transfer object containing comment details.</param>
+        /// <returns>A redirection to the blog post details upon successful creation or back to the current view on failure.</returns>
         [HttpPost("Comment/Create")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateCommentDTO commentDTO)
@@ -71,13 +72,12 @@ namespace CIS341_Lab6.Controllers
 
         }
 
-        // GET: CommentsController/Edit/5
+
         /// <summary>
-        /// Fetches the comment along with the author 
-        /// and verifies if the logged in user is the author.
+        /// Displays a view for editing a comment.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">The ID of the comment to be edited.</param>
+        /// <returns>A view for editing the comment if the user is authorized, otherwise a not found or unauthorized result.</returns>
         [HttpGet("Comment/Edit")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -105,13 +105,11 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Checks authorization again
-        /// Process the comment update
+        /// Processes the editing of a comment.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="collection"></param>
-        /// <returns></returns>
-        // POST: CommentsController/Edit/5
+        /// <param name="id">The ID of the comment to be edited.</param>
+        /// <param name="updatedComment">The updated comment data.</param>
+        /// <returns>A redirection to the blog post details upon successful update or back to the edit view on failure.</returns>
         [HttpPost("Comment/Edit")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("CommentId,Content")] EditCommentDTO updatedcomment)
@@ -170,12 +168,10 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Fetches comment with Author information
-        /// Check that the currently logged-in user is the author
+        /// Displays a view for deleting a comment.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns>Comment view</returns>
-        // GET: CommentsController/Delete/5
+        /// <param name="id">The ID of the comment to be deleted.</param>
+        /// <returns>A view for comment deletion confirmation if the user is authorized, otherwise a not found or unauthorized result.</returns>
         [HttpGet("Comment/Delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -198,13 +194,10 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Delete confirmation
-        /// Can only delete comments that has no replies
+        /// Processes the deletion of a comment.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="collection"></param>
-        /// <returns></returns>
-        // POST: CommentsController/Delete/5
+        /// <param name="id">The ID of the comment to be deleted.</param>
+        /// <returns>A redirection to the blog post details upon successful deletion or an appropriate error message on failure.</returns>
         [HttpPost("Comment/Delete/{id}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -239,6 +232,11 @@ namespace CIS341_Lab6.Controllers
 
         }
 
+        /// <summary>
+        /// Checks if a comment exists in the database.
+        /// </summary>
+        /// <param name="id">The ID of the comment to check.</param>
+        /// <returns>True if the comment exists, false otherwise.</returns>
         private bool CommentExists(int id)
         {
             return _context.Comments.Any(e => e.CommentId == id);

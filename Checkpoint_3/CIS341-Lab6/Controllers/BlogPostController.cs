@@ -13,10 +13,26 @@ using System.Security.Claims;
 
 namespace CIS341_Lab6.Controllers
 {
+    /// <summary>
+    /// Controller for managing blog posts.
+    /// </summary>
     public class BlogPostController : Controller
     {
+        /// <value>
+        /// The database context used for the web blog CRUD operations.
+        /// </value>
         private readonly BlogDbContext _context;
+
+        /// <value>
+        /// The user manager for handling authentication and authorization.
+        /// </value>
         private readonly UserManager<AuthUser> _userManager;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BlogPostController"/> class.
+        /// </summary>
+        /// <param name="context">The database context.</param>
+        /// <param name="userManager">The user manager.</param>
         public BlogPostController(BlogDbContext context, UserManager<AuthUser> userManager)
         {
             _context = context;
@@ -32,11 +48,11 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Shows one blog content and comments
+        /// Shows one blog content and comments.
         /// </summary>
-        /// <param name="postId"></param>
-        /// <returns></returns>
-        // GET: BlogPostController/Details/5
+        /// <param name="postId">The ID of the blog post.</param>
+        /// <param name="comment">The comment DTO.</param>
+        /// <returns>A view of the blog post with its comments.</returns>
         [HttpGet("Blog/{id?}")]
         [AllowAnonymous]
         public async Task<IActionResult> Details(int? postId, CommentDTO comment)
@@ -61,11 +77,12 @@ namespace CIS341_Lab6.Controllers
 
 
         }
+
+
         /// <summary>
-        /// Create a post 
+        /// Creates a new blog post.
         /// </summary>
-        /// <returns></returns>
-        // GET: BlogPostController/Create
+        /// <returns>A view for creating a blog post.</returns>
         [Authorize(Roles = "Admin")]
         [HttpGet("Blog/Create")]
         public IActionResult Create()
@@ -75,28 +92,41 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Retrieves the current user'e email from Identity
-        /// Match the current user's email with an account in BlogDBContext
+        /// Processes the creation of a new blog post.
         /// </summary>
-        /// <param name="createPost"></param>
-        /// <returns></returns>
-        // POST: BlogPostController/Create
+        /// <param name="createPost">The blog post data to be created.</param>
+        /// <returns>A redirection to the index page after successful creation or returns back to the create view on failure.</returns>
+        [Authorize(Roles = "Admin")]
         [HttpPost("Blog/Create")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("PostId,Title,Content,Date")] CreatePostDTO createPost)
         {
             if (ModelState.IsValid)
             {
+                
                 //Get email of the currently logged-in user
                 var userEmail = User.FindFirstValue(ClaimTypes.Email);
 
                 //Find the account in the BlogDbContext that matches the email
                 var account = await _context.Accounts.FirstOrDefaultAsync(a => a.Email == userEmail);
 
-                //Check if account exists
+                //Check if account exists, if not and user is Admin, create a temporary account
                 if (account == null)
                 {
-                    return Unauthorized();
+                    if (User.IsInRole("Admin"))
+                    {
+                        account = new Account
+                        {
+                            Email = userEmail,
+                            Name = "Admin"
+                        };
+                        _context.Accounts.Add(account);
+                        await _context.SaveChangesAsync();
+                    }
+                    else
+                    {
+                        return Unauthorized();
+                    }  
                 }
 
                 Post create = new()
@@ -116,11 +146,10 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// GET method that handles logic to display the edit form
+        /// Displays a view to edit an existing blog post.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        // GET: BlogPostController/Edit/5
+        /// <param name="id">The ID of the blog post to edit.</param>
+        /// <returns>A view to edit the blog post.</returns>
         [HttpGet("Blog/Edit")]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -159,11 +188,11 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Logic that handles form submission and edits the post
+        /// Processes the editing of an existing blog post.
         /// </summary>
-        /// <param name="editPost"></param>
-        /// <returns></returns>
-        // POST: BlogPostController/Edit/5
+        /// <param name="id">The ID of the blog post to edit.</param>
+        /// <param name="editPost">The updated blog post data.</param>
+        /// <returns>A redirection to the details page of the post after successful editing or returns back to the edit view on failure.</returns>
         [HttpPost("Blog/Edit")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("PostId,Title,Content")] EditPostDTO editPost)
@@ -226,11 +255,10 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Returns a view for Delete confirmation
+        /// Displays a confirmation view for deleting a blog post.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        // GET: BlogPostController/Delete/5
+        /// <param name="id">The ID of the blog post to be deleted.</param>
+        /// <returns>A view asking for confirmation to delete the blog post.</returns>
         [HttpGet("Blog/Delete")]
         public async Task<IActionResult> DeleteConfirmation(int? id)
         {
@@ -260,12 +288,10 @@ namespace CIS341_Lab6.Controllers
         }
 
         /// <summary>
-        /// Only authorized user can delete the post
-        /// Logic to delete a post created by the currently logged-in user
+        /// Processes the deletion of a blog post.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        // POST: BlogPostController/Delete/5
+        /// <param name="id">The ID of the blog post to be deleted.</param>
+        /// <returns>A redirection to the index page after successful deletion.</returns>
         [HttpPost("Blog/Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
@@ -305,6 +331,11 @@ namespace CIS341_Lab6.Controllers
             return RedirectToPage("/Index");
         }
 
+        /// <summary>
+        /// Checks if a post exists in the database.
+        /// </summary>
+        /// <param name="id">The ID of the blog post to check.</param>
+        /// <returns>True if the post exists, false otherwise.</returns>
         private bool PostExists(int id)
         {
             return _context.Posts.Any(e => e.PostId == id);

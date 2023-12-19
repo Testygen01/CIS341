@@ -144,6 +144,7 @@ namespace CIS341_Lab6.Areas.Identity.Pages.Account
                     {
                         Name = Input.Name,
                         Email = Input.Email
+                        
                     };
 
                     try

@@ -1,39 +1,35 @@
-This Repo is for creating a web blog interface for my Interactive Web Programming Class. 
+# CIS341, Interactive Web Programming with .NET
 
-The Labs are numbered and flows naturally to the next learning objective for completing the project.
+Coursework from CIS341 at UW-Stevens Point, a blog content management application built across the semester in ASP.NET Core. The labs build the same application step by step, from Razor Pages foundations to a data backed MVC app with user roles, and the checkpoints are the graded project milestones.
 
-The checkpoints are the actual project and reflects the project requirement.
+## Stack
 
-Below is the minimal project requirement: (You are welcomed to mess around with the code and add whatever funtionality you want)
+- .NET 7 and ASP.NET Core MVC, with Razor Pages enabled
+- Entity Framework Core 7 with SQL Server LocalDB
+- Bootstrap and jQuery for the front end
 
-/*
-Web blog
-The application is an interface to a web content management system that allows the blog owner
-to publish new public-facing content in the form of a web blog. The blog includes functionality to
-list recent blog stories, view specific stories, and for readers to interact with the author and other
-members of the blog community through commenting and reactions.
+## What it does
 
-The application has three main user groups:
-• Visitors, who can read the blog posts without creating an account.
-• Members, who can read and interact with the blog posts.
-• Administrators, who have full control over the blog content.
+A web blog where visitors read posts, members join the conversation and administrators run the site.
 
-Required functionality for each user group in the form of use stories:
+- Visitors: browse recent posts, read a specific post, see comment and reaction counts
+- Members: comment on posts, edit and remove their own comments, reply to other members, like or dislike posts and comments
+- Administrators: create, edit and remove posts, moderate comments and reactions, block members who disrupt the community
 
-• As a visitor, I want to be able to view a list of recent blog posts.
-• As a visitor, I want to be able to read a specific blog post.
-• As a visitor, I want to be able to see how many comments and reactions a blog post has.
-• As a member, I want to be able to do everything that visitors can do.
-• As a member, I want to be able to add comments to blog posts.
-• As a member, I want to be able to update and remove my comments.
-• As a member, I want to be able to respond to other members’ comments.
-• As a member, I want to be able to react (like or dislike) to blog posts.
-• As a member, I want to be able to react (like or dislike) to comments by other members.
-• As an administrator, I want to be able to do everything that visitors and members can do.
-• As an administrator, I want to be able to create new blog posts.
-• As an administrator, I want to be able to update and remove blog posts.
-• As an administrator, I want to be able to moderate audience interactions (comments and
-likes).
-• As an administrator, I want to be able to prevent specific members from interacting with
-the blog content so that they do not disrupt the community
-*/
+## How it is organized
+
+- Lab 3 and Lab 4: Razor Pages foundations
+- Lab 5: the blog as an MVC application, with controllers, models and views
+- Lab 6: the full application, EF Core with SQL Server, database seeding, admin routes and reactions
+- Lab 8 and Lab 11: continued work on the same application
+- Checkpoint 2 and Checkpoint 3: the project milestones
+
+## Run it
+
+The complete application is the Lab 6 project.
+
+1. Open `CIS341-Lab6/CIS341-Lab6.sln` in Visual Studio 2022
+2. Apply the migrations with `Update-Database` in Package Manager Console
+3. Run the app. Sample data is seeded on startup.
+
+The connection string in `appsettings.json` points at SQL Server LocalDB, so no server setup is needed.

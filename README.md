@@ -6,6 +6,7 @@ Coursework from CIS341 at UW-Stevens Point, a blog content management applicatio
 
 - .NET 7 and ASP.NET Core MVC, with Razor Pages enabled
 - Entity Framework Core 7 with SQL Server LocalDB
+- ASP.NET Core Identity for login, registration and authorization
 - Bootstrap and jQuery for the front end
 
 ## What it does
@@ -21,7 +22,8 @@ A web blog where visitors read posts, members join the conversation and administ
 - Lab 3 and Lab 4: Razor Pages foundations
 - Lab 5: the blog as an MVC application, with controllers, models and views
 - Lab 6: the full application, EF Core with SQL Server, database seeding, admin routes and reactions
-- Lab 8 and Lab 11: continued work on the same application
+- Lab 8: authentication with ASP.NET Core Identity, login and registration, authorization that denies access by default, a second database context for identity, and a comments view component
+- Lab 11: the custom AuthUser class wired up as the identity user, replacing the built-in IdentityUser, plus a test project
 - Checkpoint 2 and Checkpoint 3: the project milestones
 
 ## Run it
